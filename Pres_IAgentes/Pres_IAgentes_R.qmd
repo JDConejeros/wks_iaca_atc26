@@ -1,0 +1,29 @@
+---
+title: "Flujos de trabajo con agentes de IA"
+subtitle: "Laboratorio Abre Tu Ciencia <br> ![](Images/cursor-ai.png){width=15%}"
+author: "José Daniel Conejeros, Msc."
+date: today 
+date-format: long
+lang: es
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    slide-number-style: [bottom-right]
+    progress: true
+    transition: fade
+    background-transition: fade
+    transition-speed: fast
+    logo: "Images/ATC26.png"
+    footer: '<i class="fa fa-envelope"></i> <jdconejeros@uc.cl> | <i class="fab fa-github"></i> [JDConejeros](https://github.com/JDConejeros) | ATC 2026 | © Hecho en <a href="https://quarto.org/">Quarto <i class="fa fa-mug-hot"></i></a>'
+    html-math-method: mathjax
+    preview-links: true
+    code-fold: true
+    code-tools: true
+    highlight-style: github
+    fig-width: 10
+    fig-height: 6
+    fig-dpi: 300
+---
+
+
