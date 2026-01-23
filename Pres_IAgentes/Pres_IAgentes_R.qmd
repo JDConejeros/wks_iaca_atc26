@@ -42,11 +42,11 @@ format:
 
 ## Positron Assistant
 
-![](Images/ia_posit.png){width=80%}
+![](Images/ia_posit.png){width=80% fig-align="center"}
 
 ## Chat y Agentes
 
-![](Images/ia_pos2.png){width=80%}
+![](Images/ia_pos2.png){width=80% fig-align="center"}
 
 ## Chat y Agentes
 
@@ -77,19 +77,19 @@ format:
 
 ## Ingenería de prompt
 
-![](Images/mod_ia.png){width=80%}
+![](Images/mod_ia.png){width=80% fig-align="center"}
 
 ## Ingenería de prompt
 
-![](Images/ia_posit.png){width=80%}
+![](Images/ia_posit.png){width=80% fig-align="center"}
 
 ## Ingenería de prompt
 
-![](Images/ejemplo_ia.jpg){width=80%}
+![](Images/ejemplo_ia.jpg){width=80% fig-align="center"}
 
 ## Ingenería de prompt
 
-![](Images/ia_data.jpeg){width=80%}
+![](Images/ia_data.jpeg){width=80% fig-align="center"}
 
 ## Un mal prompt
 
@@ -99,11 +99,11 @@ Hazme un modelo de calor y parto pretérmino
 
 **Problemas:**
 
-- ❌ No especifica qué tipo de modelo (regresión, clasificación, etc.)
-- ❌ No menciona variables disponibles
-- ❌ No indica el objetivo del análisis
-- ❌ Falta contexto sobre los datos
-- ❌ No especifica software/paquetes a usar
+- No especifica qué tipo de modelo (regresión, clasificación, etc.)
+- No menciona variables disponibles
+- No indica el objetivo del análisis
+- Falta contexto sobre los datos
+- No especifica software/paquetes a usar
 
 ## Un buen prompt
 
@@ -142,7 +142,7 @@ Por favor propón:
 :::: {.columns}
 
 ::: {.column width="30%"}
-![](Images/cursor-ai.png){width=70%} 
+![](Images/cursor-ai.png){width=70% fig-align="center"}
 :::
 
 ::: {.column width="70%"}

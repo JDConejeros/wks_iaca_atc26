@@ -1,16 +1,10 @@
-# Code de referencia
-
-# Settings ---- 
-
 options(scipen=999)
 options(max.print = 99999999)
 options(knitr.kable.NA = '', OutDec = ".") 
 knitr::opts_chunk$set("ft.shadow" = FALSE)
 #rm(list=(ls()))
-
-# Local figures text
-#Sys.setlocale(category = "LC_ALL", "es_ES.UTF-8") #LAT
-Sys.setlocale(category = "LC_ALL", "en_US.UTF-8") #USA
+#Sys.setlocale(category = "LC_ALL", "es_ES.UTF-8")
+Sys.setlocale(category = "LC_ALL", "en_US.UTF-8")
 
 # Function install/load packages
 install_load <- function(packages){
@@ -23,8 +17,6 @@ install_load <- function(packages){
     }
   }
 }
-
-# Apply function common packages 
 install_load(c("rio", 
                "vtable",
                "janitor", 
@@ -47,28 +39,15 @@ install_load(c("rio",
                "RColorBrewer", 
                "coxme"
                ))
-
-# Open data ---- 
-
 data <- rio::import("Input/data/Nacimientos_Santiago_muestra10_1992_2020.RData")
 glimpse(data)
 
-# Process data ---- 
+# USTED NO LO HAGA
 
-# Generemos los outcomes 
-data <- data |> 
-  mutate(
-    birth_preterm = if_else(weeks < 37, 1, 0),
-    birth_very_preterm = if_else(weeks >= 28 & weeks <32, 1, 0),
-    birth_moderately_preterm = if_else(weeks >= 32 & weeks <33, 1, 0),
-    birth_late_preterm = if_else(weeks >= 34 & weeks <37, 1, 0),
-    birth_term = if_else(weeks >= 37 & weeks < 42, 1, 0)) 
+data <- data |> mutate(birth_preterm = if_else(weeks < 37, 1, 0), birth_very_preterm = if_else(weeks >= 28 & weeks <32, 1, 0), birth_moderately_preterm = if_else(weeks >= 32 & weeks <33, 1, 0), birth_late_preterm = if_else(weeks >= 34 & weeks <37, 1, 0), birth_term = if_else(weeks >= 37 & weeks < 42, 1, 0)) 
+
 
 glimpse(data)
-
-
-# Visualize data ---- 
-
 table <- data |> 
   group_by(year_nac) |> 
   summarise(
@@ -105,9 +84,7 @@ table <- data |>
     "D. Late Preterm (34-37 weeks)", 
     "E. Term (>38 weeks)"
   )
-
 plots_data <- split(table, table$preterm)
-
 figures <- map2(
   plots_data,
   titles,
@@ -134,10 +111,7 @@ figures <- map2(
       panel.grid = element_blank()
     )
 )
-
-#wrap_plots(figures, ncol = 2)
 do.call(ggarrange, c(figures, list(nrow = 3, ncol = 2, common.legend=TRUE)))
-
 ggsave(filename = paste0("Output/", "Figures/", "Nacimiento_trends", ".png"), # "Preterm_trendsrm1991"
        res = 300,
        width = 20,
@@ -145,10 +119,6 @@ ggsave(filename = paste0("Output/", "Figures/", "Nacimiento_trends", ".png"), # 
        units = 'cm',
        scaling = 0.90,
        device = ragg::agg_png)
-
-
-# Descriptive table ---- 
-
 tab1 <- data |> 
    select(
      sex:birth_term,     
@@ -166,27 +136,17 @@ tab1 <- data |>
    title="",
    numformat = NA) |> 
    data.frame() 
-
 tab1
-
 rio::export(tab1, file =  paste0("Output/", "Tables/",  "Descriptivos_muestra", ".xlsx"))
-
-# Models ---- 
 glimpse(data)
-
 dependent <- "birth_preterm"
 predictor <- "HW_p90_2d_bin"
-
 formula <- as.formula(paste("Surv(weeks, ", dependent, ") ~ ", predictor, 
                               "+ sex + age_group_mom + educ_group_mom + job_group_mom +",
                               "age_group_dad + educ_group_dad + job_group_dad +",
                               "cluster(com)"))
-  
-# Fit Cox model 
 model_fit <- coxph(formula, data = data)
 summary(model_fit)
-
-# Extract results with tidy
 results <- broom::tidy(model_fit, exponentiate = TRUE, conf.int = TRUE, conf.level = 0.95) |> 
     mutate(estimate = round(estimate, 3), 
            std.error = round(std.error, 3),
@@ -195,11 +155,8 @@ results <- broom::tidy(model_fit, exponentiate = TRUE, conf.int = TRUE, conf.lev
            conf.low = round(conf.low, 3),
            conf.high = round(conf.high, 3)) %>%
     select(term, estimate, std.error, statistic, p.value, conf.low, conf.high)
-
 results
 rio::export(results, file = paste0("Output/", "Models/", "Resultados_cox", ".xlsx"))
-
-# Figure
 results |> 
   filter(term == predictor) |>
   ggplot(aes(x = estimate, y = term, color = term)) +
