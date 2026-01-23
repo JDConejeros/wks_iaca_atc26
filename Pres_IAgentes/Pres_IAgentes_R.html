@@ -140,10 +140,286 @@ José Daniel Conejeros, Msc.
 
   <p class="date">23 de enero de 2026</p>
 </section>
-<section class="slide level2">
-
+<section>
+<section id="asistente-de-ia-en-positron" class="title-slide slide level1 center">
+<h1>Asistente de IA en Positron</h1>
 
 </section>
+<section id="positron-assistant" class="slide level2">
+<h2>Positron Assistant</h2>
+<ul>
+<li><strong>Asistente de IA para ciencia de datos</strong>: Construido específicamente para workflows de data science</li>
+<li><strong>Contexto ampliado</strong>: Acceso a datos cargados, plots, historial de consola además de archivos activos</li>
+<li><strong>Chat pane dedicado</strong>: Panel de chat AI para programación, troubleshooting y planificación</li>
+<li><strong>Inline chat</strong>: Asistencia AI en contexto dentro del Editor, Notebook o Terminal</li>
+<li><strong>Code completions</strong>: Sugerencias de código directamente en Editor o Notebook</li>
+<li><strong>Preview disponible</strong>: Desde Positron 2025.07.0-204</li>
+</ul>
+<p><strong>Fuente</strong>: <a href="https://positron.posit.co/assistant.html">Positron Assistant</a></p>
+</section>
+<section id="positron-assistant-1" class="slide level2">
+<h2>Positron Assistant</h2>
+
+<img data-src="Images/ia_posit.png" style="width:80.0%" class="r-stretch"></section>
+<section id="chat-y-agentes" class="slide level2">
+<h2>Chat y Agentes</h2>
+
+<img data-src="Images/ia_pos2.png" style="width:80.0%" class="r-stretch"></section>
+<section id="chat-y-agentes-1" class="slide level2">
+<h2>Chat y Agentes</h2>
+<ul>
+<li><strong>Chat pane</strong>: Panel dedicado para conversaciones con el asistente sobre código</li>
+<li><strong>Inline chat</strong>: Asistencia contextual seleccionando código en el editor</li>
+<li><strong>Code completions</strong>: Sugerencias automáticas mientras escribes código</li>
+<li><strong>Contexto de data science</strong>: El asistente entiende tus datos, plots y sesión activa</li>
+<li><strong>Multi-lenguaje</strong>: Soporte para Python, R y otros lenguajes</li>
+<li><strong>BYO-key</strong>: Trae tu propia clave de API del proveedor de modelos (Anthropic, OpenAI, GitHub Copilot, AWS Bedrock)</li>
+</ul>
+</section>
+<section id="uso-del-chat" class="slide level2">
+<h2>Uso del Chat</h2>
+<ul>
+<li><strong>Abrir Chat pane</strong>: Desde Activity Bar o Command Palette</li>
+<li><strong>Preguntas sobre código</strong>: Explicar funciones, encontrar errores, optimizar código</li>
+<li><strong>Generar código</strong>: Solicitar funciones o scripts basados en tus datos</li>
+<li><strong>Contexto automático</strong>: El asistente ve tu código seleccionado, archivos abiertos y estructura del proyecto</li>
+<li><strong>Historial de conversación</strong>: Mantiene contexto de conversaciones previas</li>
+<li><strong>Integración con consola</strong>: Puede ver outputs y resultados de ejecuciones</li>
+</ul>
+</section>
+<section id="completado-de-código-completions" class="slide level2">
+<h2>Completado de código (Completions)</h2>
+<ul>
+<li><strong>Sugerencias automáticas</strong>: Basadas en contexto de tu código y proyecto</li>
+<li><strong>Multi-línea</strong>: Genera bloques completos de código, no solo palabras</li>
+<li><strong>Context-aware</strong>: Entiende tu proyecto, datos cargados y patrones de código</li>
+<li><strong>Multi-lenguaje</strong>: Python, R, SQL y otros lenguajes soportados</li>
+<li><strong>Activar/desactivar</strong>: Configurable desde settings, se puede desactivar si no se necesita</li>
+<li><strong>Mejora con uso</strong>: Aprende de tus patrones de código y preferencias</li>
+</ul>
+</section>
+<section id="ingenería-de-prompt" class="slide level2">
+<h2>Ingenería de prompt</h2>
+
+<img data-src="Images/mod_ia.png" style="width:80.0%" class="r-stretch"></section>
+<section id="ingenería-de-prompt-1" class="slide level2">
+<h2>Ingenería de prompt</h2>
+
+<img data-src="Images/ia_posit.png" style="width:80.0%" class="r-stretch"></section>
+<section id="ingenería-de-prompt-2" class="slide level2">
+<h2>Ingenería de prompt</h2>
+
+<img data-src="Images/ejemplo_ia.jpg" style="width:80.0%" class="r-stretch"></section>
+<section id="ingenería-de-prompt-3" class="slide level2">
+<h2>Ingenería de prompt</h2>
+
+<img data-src="Images/ia_data.jpeg" style="width:80.0%" class="r-stretch"></section>
+<section id="un-mal-prompt" class="slide level2">
+<h2>Un mal prompt</h2>
+<pre><code>Hazme un modelo de calor y parto pretérmino</code></pre>
+<p><strong>Problemas:</strong></p>
+<ul>
+<li>❌ No especifica qué tipo de modelo (regresión, clasificación, etc.)</li>
+<li>❌ No menciona variables disponibles</li>
+<li>❌ No indica el objetivo del análisis</li>
+<li>❌ Falta contexto sobre los datos</li>
+<li>❌ No especifica software/paquetes a usar</li>
+</ul>
+</section>
+<section id="un-buen-prompt" class="slide level2">
+<h2>Un buen prompt</h2>
+<pre><code>Necesito proponer un modelo estadístico para analizar la asociación entre 
+exposición a calor extremo y riesgo de parto pretérmino (&lt;37 semanas).
+
+Contexto:
+- Base de datos: Registro de nacimientos de Santiago 1992-2020
+- Variable respuesta: parto_pretérmino (binaria: sí/no)
+- Variables predictoras disponibles: temperatura_máxima_diaria, humedad_relativa, 
+  trimestre_gestacional_exposición, edad_materna, nivel_educacional, área_residencial
+- Objetivo: Estimar odds ratio ajustado de parto pretérmino por aumento de 1°C 
+  en temperatura máxima, controlando por covariables
+
+Por favor propón:
+1. Tipo de modelo apropiado (regresión logística, GAM, etc.)
+2. Estructura del modelo con variables principales y de control
+3. Código en R usando tidyverse y posiblemente mgcv para efectos no lineales
+4. Consideraciones para exposición acumulada vs. aguda al calor</code></pre>
+</section>
+<section id="un-buen-prompt-1" class="slide level2">
+<h2>Un buen prompt</h2>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>✅ Especifica claramente el objetivo y tipo de análisis</li>
+<li>✅ Proporciona contexto sobre datos y variables disponibles</li>
+<li>✅ Indica software y paquetes preferidos</li>
+<li>✅ Solicita estructura específica del modelo</li>
+<li>✅ Considera aspectos metodológicos relevantes</li>
+</ul>
+</section>
+<section id="cursor" class="slide level2">
+<h2>Cursor</h2>
+<div class="columns">
+<div class="column" style="width:30%;">
+<p><img data-src="Images/cursor-ai.png" style="width:70.0%"></p>
+</div><div class="column" style="width:70%;">
+<p>Editor de código basado en VS Code con IA integrada para desarrollo de software</p>
+<ul>
+<li><strong>Composer</strong>: Edición multi-archivo con contexto completo del proyecto (requiere suscripción)</li>
+<li><strong>Chat contextual</strong>: Conversaciones sobre código con acceso a múltiples archivos simultáneos</li>
+<li><strong>Codebase indexing</strong>: Indexación inteligente del repositorio completo para mejor contexto</li>
+</ul>
+<p>Pueden ver aquí: <a href="https://cursor.com/" class="uri">https://cursor.com/</a></p>
+</div></div>
+</section>
+<section id="cursor-1" class="slide level2">
+<h2>Cursor</h2>
+<ul>
+<li><strong>Multi-modelo</strong>: Soporte para GPT-4, Claude, y modelos locales (vía LM Studio u Ollama)</li>
+<li><strong>Rules y Skills</strong>: Sistema de reglas personalizables (<code>.cursorrules</code>) para guiar el comportamiento del AI</li>
+<li><strong>Composer mode</strong>: Permite editar múltiples archivos en una sola conversación</li>
+</ul>
+</section>
+<section id="cursor-ventajas-para-ciencia-abierta" class="slide level2">
+<h2>Cursor: Ventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Reproducibilidad</strong>: Facilita generar código documentado, estructurado y con mejores prácticas</li>
+<li><strong>Colaboración</strong>: Mejora la calidad del código compartido en repositorios públicos (GitHub, GitLab)</li>
+<li><strong>Aprendizaje</strong>: Ayuda a investigadores sin experiencia a escribir código de calidad profesional</li>
+<li><strong>Eficiencia</strong>: Acelera desarrollo de scripts de análisis, visualizaciones y pipelines de datos</li>
+</ul>
+</section>
+<section id="cursor-ventajas-para-ciencia-abierta-1" class="slide level2">
+<h2>Cursor: Ventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Multi-lenguaje</strong>: Soporte robusto para Python, R, JavaScript, SQL, Julia y más</li>
+<li><strong>Integración Git</strong>: Facilita versionado, commits y contribuciones a proyectos open-source</li>
+<li><strong>Documentación</strong>: Genera automáticamente comentarios y documentación inline</li>
+<li><strong>Debugging</strong>: Identifica errores y sugiere correcciones rápidamente</li>
+</ul>
+</section>
+<section id="cursor-desventajas-para-ciencia-abierta" class="slide level2">
+<h2>Cursor: Desventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Costo</strong>: Requiere suscripción ($20/mes) para funciones avanzadas (Composer, mejor contexto)</li>
+<li><strong>Dependencia de APIs</strong>: Modelos cloud (GPT-4, Claude) requieren conexión y tienen costos por uso</li>
+<li><strong>Privacidad</strong>: Código sensible puede enviarse a servicios externos (configurable con modelos locales)</li>
+<li><strong>Curva de aprendizaje</strong>: Requiere aprender a escribir prompts efectivos y configurar reglas</li>
+</ul>
+</section>
+<section id="cursor-desventajas-para-ciencia-abierta-1" class="slide level2">
+<h2>Cursor: Desventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Over-reliance</strong>: Riesgo de depender demasiado sin entender el código generado</li>
+<li><strong>Licencias</strong>: Verificar que código generado cumpla con licencias de proyectos (MIT, GPL, etc.)</li>
+<li><strong>Calidad variable</strong>: Respuestas pueden variar y requerir múltiples iteraciones</li>
+<li><strong>Limitaciones contexto</strong>: Aunque amplio, tiene límites en proyectos muy grandes</li>
+</ul>
+</section>
+<section id="lm-studio" class="slide level2">
+<h2>LM Studio</h2>
+
+<img data-src="Images/lm_studio.png" style="width:70.0%" class="r-stretch"><p>Pueden ver aquí: <a href="https://cursor.com/" class="uri">https://cursor.com/</a></p>
+</section>
+<section id="lm-studio-1" class="slide level2">
+<h2>LM Studio</h2>
+<p>Plataforma para ejecutar modelos de lenguaje grandes (LLMs) localmente en tu computadora</p>
+<ul>
+<li><strong>Ejecución local</strong>: Modelos corren completamente en tu máquina (CPU/GPU)</li>
+<li><strong>Sin conexión</strong>: Funciona completamente offline una vez descargado el modelo</li>
+<li><strong>Multi-modelo</strong>: Soporte para Llama 2/3, Mistral, Phi, CodeLlama y otros modelos open-source</li>
+<li><strong>API local</strong>: Expone modelos como servidor API (compatible con OpenAI API) para usar con Cursor, Positron, etc.</li>
+<li><strong>Gratuito</strong>: Software open-source sin costos de suscripción ni límites de uso</li>
+</ul>
+</section>
+<section id="lm-studio-ventajas-para-ciencia-abierta" class="slide level2">
+<h2>LM Studio: Ventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Cuantización</strong>: Optimiza modelos para ejecutarse eficientemente en hardware limitado</li>
+<li><strong>Privacidad total</strong>: Datos sensibles (datos clínicos, encuestas, información personal) nunca salen de tu computadora</li>
+<li><strong>Sin costos</strong>: No hay límites de uso ni costos por token después de la descarga inicial</li>
+<li><strong>Control completo</strong>: Tienes control total sobre el modelo, parámetros (temperatura, top-p) y configuración</li>
+<li><strong>Reproducibilidad</strong>: Mismo modelo + misma configuración = resultados idénticos, sin variabilidad de APIs cloud</li>
+</ul>
+</section>
+<section id="lm-studio-ventajas-para-ciencia-abierta-1" class="slide level2">
+<h2>LM Studio: Ventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Open-source</strong>: Modelos y herramientas alineados con principios de ciencia abierta y FAIR</li>
+<li><strong>Sin restricciones</strong>: No hay límites de rate limiting, políticas de uso restrictivas ni censura</li>
+<li><strong>Investigación</strong>: Permite experimentar con diferentes modelos, fine-tuning y configuraciones</li>
+<li><strong>Compliance</strong>: Cumple con regulaciones de protección de datos (GDPR, HIPAA) al mantener datos locales</li>
+<li><strong>Transparencia</strong>: Puedes auditar exactamente qué modelo y versión estás usando</li>
+</ul>
+</section>
+<section id="lm-studio-desventajas-para-ciencia-abierta" class="slide level2">
+<h2>LM Studio: Desventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Requisitos hardware</strong>: Necesita GPU potente (NVIDIA con 8GB+ VRAM) o mucha RAM (16GB+) para modelos grandes</li>
+<li><strong>Velocidad</strong>: Más lento que servicios cloud optimizados (segundos vs milisegundos por respuesta)</li>
+<li><strong>Calidad</strong>: Modelos locales generalmente menos capaces que GPT-4/Claude en tareas complejas y razonamiento</li>
+<li><strong>Configuración</strong>: Requiere más conocimiento técnico para configurar, optimizar y resolver problemas</li>
+</ul>
+</section>
+<section id="lm-studio-desventajas-para-ciencia-abierta-1" class="slide level2">
+<h2>LM Studio: Desventajas para Ciencia Abierta</h2>
+<ul>
+<li><strong>Espacio</strong>: Modelos grandes ocupan 4-70GB de almacenamiento (dependiendo del modelo y cuantización)</li>
+<li><strong>Mantenimiento</strong>: Necesitas actualizar modelos y software manualmente, sin actualizaciones automáticas</li>
+<li><strong>Limitaciones</strong>: Algunos modelos locales tienen limitaciones en tareas complejas, matemáticas avanzadas y código</li>
+<li><strong>Energía</strong>: Consume más energía localmente que usar APIs cloud optimizadas</li>
+<li><strong>Disponibilidad</strong>: Requiere tener el hardware encendido y disponible cuando necesitas usarlo</li>
+</ul>
+</section>
+<section id="cuándo-usar-cada-herramienta" class="slide level2">
+<h2>¿Cuándo usar cada herramienta?</h2>
+<p><strong>Cursor + Cloud APIs</strong> (GPT-4, Claude)</p>
+<ul>
+<li>Proyectos que requieren alta calidad de código</li>
+<li>Cuando la privacidad no es crítica</li>
+<li>Presupuesto disponible para suscripciones</li>
+<li>Necesitas velocidad y resultados inmediatos</li>
+</ul>
+</section>
+<section id="cuándo-usar-cada-herramienta-1" class="slide level2">
+<h2>¿Cuándo usar cada herramienta?</h2>
+<p><strong>Cursor + LM Studio</strong> (Modelos locales)</p>
+<ul>
+<li>Balance entre privacidad y funcionalidad</li>
+<li>Datos sensibles pero necesitas funciones avanzadas de Cursor</li>
+<li>Control sobre qué modelo usar sin costos adicionales</li>
+</ul>
+</section>
+<section id="cuándo-usar-cada-herramienta-2" class="slide level2">
+<h2>¿Cuándo usar cada herramienta?</h2>
+<p><strong>LM Studio standalone</strong></p>
+<ul>
+<li>Máxima privacidad requerida (datos clínicos, encuestas sensibles)</li>
+<li>Sin presupuesto para APIs</li>
+<li>Investigación que requiere reproducibilidad exacta</li>
+<li>Compliance estricto con regulaciones de datos</li>
+</ul>
+</section>
+<section id="mejores-prácticas-con-ia" class="slide level2">
+<h2>Mejores prácticas con IA</h2>
+<ul>
+<li><strong>Sé específico</strong>: Preguntas claras y detalladas dan mejores respuestas</li>
+<li><strong>Proporciona contexto</strong>: Menciona paquetes, datos y objetivos específicos</li>
+<li><strong>Revisa el código</strong>: Siempre verifica y prueba el código generado antes de publicar</li>
+<li><strong>Aprende de las explicaciones</strong>: Usa las respuestas para entender mejor el código, no solo copiar</li>
+<li><strong>Itera</strong>: Refina tus preguntas según necesites más información</li>
+<li><strong>Privacidad</strong>: Considera usar modelos locales (LM Studio) para datos sensibles</li>
+</ul>
+</section>
+<section id="mejores-prácticas-con-ia-1" class="slide level2">
+<h2>Mejores prácticas con IA</h2>
+<ul>
+<li><strong>Documentación</strong>: Documenta el uso de IA en tus métodos y agradecimientos</li>
+<li><strong>Reproducibilidad</strong>: Especifica qué modelo y versión usaste si es relevante para tu investigación</li>
+<li><strong>Licencias</strong>: Verifica que código generado cumpla con licencias de tu proyecto</li>
+<li><strong>Transparencia</strong>: Sé transparente sobre el uso de IA en ciencia abierta</li>
+</ul>
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="Images/ATC26.png" class="slide-logo"></p>
