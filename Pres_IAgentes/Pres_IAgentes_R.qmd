@@ -75,19 +75,19 @@ format:
 - **Activar/desactivar**: Configurable desde settings, se puede desactivar si no se necesita
 - **Mejora con uso**: Aprende de tus patrones de código y preferencias
 
-## Ingenería de prompt
+## Ingeniería de prompt
 
 ![](Images/mod_ia.png){width=80% fig-align="center"}
 
-## Ingenería de prompt
+## Ingeniería de prompt
 
 ![](Images/ia_posit.png){width=80% fig-align="center"}
 
-## Ingenería de prompt
+## Ingeniería de prompt
 
 ![](Images/ejemplo_ia.jpg){width=80% fig-align="center"}
 
-## Ingenería de prompt
+## Ingeniería de prompt
 
 ![](Images/ia_data.jpeg){width=80% fig-align="center"}
 
@@ -197,7 +197,7 @@ Pueden ver aquí: <https://cursor.com/>
 
 ![](Images/lm_studio.png){width=70%} 
 
-Pueden ver aquí: <https://cursor.com/>
+Pueden ver aquí: <https://lmstudio.ai/>
 
 ## LM Studio
 
